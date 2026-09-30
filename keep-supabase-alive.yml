@@ -1,0 +1,20 @@
+name: Keep Supabase Alive
+
+# 每週一、四的台灣時間早上 11:00 (UTC 03:00) 自動打一次 API，
+# 讓 Supabase 免費方案不會因為 7 天沒活動而被自動暫停。
+on:
+  schedule:
+    - cron: '0 3 * * 1,4'
+  workflow_dispatch:   # 也可以在 GitHub 網頁上手動點一次執行，方便測試
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -sf "https://netevdsebnvfwtygyedl.supabase.co/rest/v1/spark_accounts?select=id&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ldGV2ZHNlYm52Znd0eWd5ZWRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMTY3NDMsImV4cCI6MjA5NDc5Mjc0M30.ti92m-v-tTNSIxQNZ_ixwpKUVbigKcgsx9masn6HSHw" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ldGV2ZHNlYm52Znd0eWd5ZWRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMTY3NDMsImV4cCI6MjA5NDc5Mjc0M30.ti92m-v-tTNSIxQNZ_ixwpKUVbigKcgsx9masn6HSHw" \
+            && echo "✅ Supabase ping 成功" \
+            || (echo "❌ Supabase ping 失敗" && exit 1)
