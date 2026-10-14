@@ -476,6 +476,24 @@
     border-radius: 8px;
     box-shadow: 0 8px 40px rgba(0,0,0,0.6);
     object-fit: contain;
+    transform-origin: center center;
+    user-select: none;
+    -webkit-user-drag: none;
+    cursor: zoom-in;
+  }
+  #lightbox img.zoomed { cursor: grab; }
+  #lightbox img.dragging { cursor: grabbing; }
+  #lightbox-hint {
+    position: fixed;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 12px;
+    background: rgba(0,0,0,0.55);
+    padding: 5px 12px;
+    border-radius: 14px;
+    pointer-events: none;
+    opacity: 0.85;
   }
   #lightbox-close {
     position: fixed;
@@ -706,7 +724,8 @@
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="closeLightbox()">
   <span id="lightbox-close" onclick="closeLightbox()">✕</span>
-  <img id="lightbox-img" src="" alt="">
+  <img id="lightbox-img" src="" alt="" draggable="false" onclick="event.stopPropagation()">
+  <div id="lightbox-hint">滾輪縮放 ・ 拖曳移動 ・ 雙擊還原 ・ 點背景關閉</div>
 </div>
 
 <!-- MAIN -->
@@ -2429,16 +2448,72 @@
   }
 
   // ── LIGHTBOX ──
+  const lb = { s: 1, tx: 0, ty: 0, dragging: false, moved: false, sx: 0, sy: 0 };
+  function lbApply() {
+    const im = document.getElementById('lightbox-img');
+    im.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.s})`;
+    im.classList.toggle('zoomed', lb.s > 1);
+  }
+  function lbReset() { lb.s = 1; lb.tx = 0; lb.ty = 0; lbApply(); }
   function openLightbox(img) {
     document.getElementById('lightbox-img').src = img.src;
+    lbReset();
     document.getElementById('lightbox').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
     document.body.style.overflow = '';
+    lbReset();
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  (function initLightboxZoom() {
+    const box = document.getElementById('lightbox');
+    const im = document.getElementById('lightbox-img');
+    if (!box || !im) return;
+
+    // 滾輪縮放（以游標位置為中心）
+    box.addEventListener('wheel', e => {
+      e.preventDefault();
+      const ns = Math.min(10, Math.max(1, lb.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+      if (ns === lb.s) return;
+      const mx = e.clientX - window.innerWidth / 2;
+      const my = e.clientY - window.innerHeight / 2;
+      const r = ns / lb.s;
+      lb.tx = mx - r * (mx - lb.tx);
+      lb.ty = my - r * (my - lb.ty);
+      lb.s = ns;
+      if (lb.s === 1) { lb.tx = 0; lb.ty = 0; }
+      lbApply();
+    }, { passive: false });
+
+    // 拖曳移動
+    im.addEventListener('mousedown', e => {
+      if (lb.s <= 1) return;
+      e.preventDefault();
+      lb.dragging = true; lb.sx = e.clientX - lb.tx; lb.sy = e.clientY - lb.ty;
+      im.classList.add('dragging');
+    });
+    window.addEventListener('mousemove', e => {
+      if (!lb.dragging) return;
+      lb.tx = e.clientX - lb.sx; lb.ty = e.clientY - lb.sy;
+      lbApply();
+    });
+    window.addEventListener('mouseup', () => {
+      lb.dragging = false; im.classList.remove('dragging');
+    });
+
+    // 雙擊：還原 / 放大 2.5 倍
+    im.addEventListener('dblclick', e => {
+      e.stopPropagation();
+      if (lb.s > 1) { lbReset(); return; }
+      const mx = e.clientX - window.innerWidth / 2;
+      const my = e.clientY - window.innerHeight / 2;
+      lb.s = 2.5; lb.tx = mx - 2.5 * mx; lb.ty = my - 2.5 * my;
+      lbApply();
+    });
+  })();
 
   // ── COPY PATH ──
   function copyPath(el, path) {
