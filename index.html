@@ -820,7 +820,7 @@
       </div>
     </div>
 
-    <div style="margin-top:28px;">
+    <div data-noedit="1" style="margin-top:28px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <h3 style="font-size:14px;font-weight:700;color:var(--mid);">SPARK 帳號密碼</h3>
         <div style="display:flex;gap:8px;">
@@ -1505,9 +1505,9 @@
         <td class="row-label">命名規則</td>
         <td class="row-content alt">
           <div class="name-format">
-            <div>ZPRJ：<span class="fmt">PIDABC123_LowRiseBarrelJean_proto_r1.zprj</span></div>
-            <div style="margin-top:6px;">PNG：<span class="fmt">PIDABC123_back_WowzerRed.PNG</span></div>
-            <div class="note">✕ 不要空格和「-」｜款式及顏色首字母大寫（例：LowRiseBarrelJean、WowzerRed）｜ Camera：front / rightSide / back</div>
+            <div>ZPRJ：<span class="fmt">PIDABC123_lowRiseBarrelJean_proto_r1.zprj</span>（需要時才加 <span class="fmt">_opt1</span>）</div>
+            <div style="margin-top:6px;">PNG：<span class="fmt">PIDABC123_back_wowzerRed.PNG</span></div>
+            <div class="note">✕ 不要空格和「-」｜款式及顏色：1 個單字以上 → 第一個單字首字母小寫、第二個單字首字母大寫，中間沒空格及底線（例：lowRiseBarrelJean、wowzerRed）；1 個單字 → 首字母小寫｜ Camera：front / rightSide / back</div>
           </div>
         </td>
       </tr>
@@ -1515,7 +1515,7 @@
         <td class="row-label">結單</td>
         <td class="row-content alt">
           <ul class="sop-list">
-            <li>內部系統上傳 PPT 給 TD 寫評；ZPRJ + 所有圖片 + PPT 傳到公檔讓 TD 可上傳至 SPARK</li>
+            <li>內部系統上傳 PPT 給 TD 寫評；ZPRJ + PPT 傳到公檔讓 TD 可上傳至 SPARK</li>
           </ul>
           <div class="path-wrap" style="margin-top:6px" onclick="copyPath(this,'\\\\192.168.1.1\\技術研發部\\外部使用檔\\07.3D team\\For TGT')">\\192.168.1.1\技術研發部\外部使用檔\07.3D team\For TGT <span class="copy-btn">📋</span></div>
         </td>
@@ -1560,7 +1560,7 @@
                 <li class="warn">粒子是否 5 以下</li>
                 <li class="warn">10×10 方塊刪掉</li>
                 <li class="warn">顏色：<strong>Silver Springs</strong></li>
-                <li class="warn">檔名：PIDABC123_LowRiseBarrelJean_proto_r1.zprj</li>
+                <li class="warn">檔名：PIDABC123_lowRiseBarrelJean_proto_r1.zprj</li>
               </ul>
             </div>
           </div>
@@ -1608,8 +1608,8 @@
         <td class="row-label">命名規則</td>
         <td class="row-content alt">
           <div class="name-format">
-            格式：<span class="fmt">PIDABC123_LowRiseBarrelJean_WowzerRed.zprj</span>
-            <div class="note">款式及顏色首字母大寫（例：WowzerRed、AopCX2026xxxx）｜ 不要空格和「-」</div>
+            格式：<span class="fmt">PIDABC123_lowRiseBarrelJean_wowzerRed.zprj</span>
+            <div class="note">✕ 不要空格和「-」｜款式及顏色首字母規則見下方顏色名備註</div><div style="margin-top:8px;background:#fff3cd;border-left:4px solid #e0a800;border-radius:4px;padding:8px 10px;font-size:12.5px;line-height:1.75;"><strong>🎨 顏色名命名</strong><br>1 個單字以上：第一個單字首字母小寫、第二個單字首字母大寫，中間沒空格及底線（例：<span class="fmt">wowzerRed</span>、<span class="fmt">aopCX2026xxxx</span>）<br>1 個單字：首字母小寫（例：<span class="fmt">ebony</span>）</div>
           </div>
         </td>
       </tr>
@@ -1764,9 +1764,9 @@
         <td class="row-label">命名規則</td>
         <td class="row-content alt">
           <div class="name-format">
-            <div>格式：<span class="fmt">PIDABC123_LowRiseBarrelJean_gsa_womens.zprj</span></div>
+            <div>格式：<span class="fmt">PIDABC123_lowRiseBarrelJean_gsa_womens.zprj</span></div>
             <div style="margin-top:6px;">sizeRange：<span class="fmt">_womens</span> / <span class="fmt">_mens</span> / <span class="fmt">_plus</span> / <span class="fmt">_girl</span> / <span class="fmt">_boy</span> / <span class="fmt">_nit</span> / <span class="fmt">_newborn</span></div>
-            <div class="note">✕ 不要空格和「-」｜款式描述首字母大寫（例：LowRiseBarrelJean）｜sizeRange 全小寫</div>
+            <div class="note">✕ 不要空格和「-」｜款式描述：第一個單字首字母小寫、第二個單字首字母大寫，中間沒空格及底線（例：lowRiseBarrelJean）｜sizeRange 全小寫</div>
           </div>
         </td>
       </tr>
@@ -1907,11 +1907,11 @@
         <td class="row-label">命名規則</td>
         <td class="row-content alt">
           <div class="name-format">
-            <div>ZPRJ：<span class="fmt">PIDABC123_LowRiseBarrelJean_dt_womens.zprj</span></div>
-            <div style="margin-top:6px;">GLB（基準碼，各色）：<span class="fmt">PIDABC123_LowRiseBarrelJean_WowzerRed.glb</span></div>
+            <div>ZPRJ：<span class="fmt">PIDABC123_lowRiseBarrelJean_dt.zprj</span></div>
+            <div style="margin-top:6px;">GLB（基準碼，各色）：<span class="fmt">PIDABC123_lowRiseBarrelJean_dt_wowzerRed.glb</span></div>
             <div style="margin-top:6px;">sizeRange：<span class="fmt">_womens</span> / <span class="fmt">_mens</span> / <span class="fmt">_plus</span> / <span class="fmt">_girl</span> / <span class="fmt">_boy</span> / <span class="fmt">_nit</span> / <span class="fmt">_newborn</span></div>
-            <div style="margin-top:6px;">版子名字：<span class="fmt">PIDABC123_LowRiseBarrelJean_dt_womens.zprj</span></div>
-            <div class="note">GLB 命名不含 dt_，只有款式 + 顏色；款式及顏色首字母大寫；sizeRange 全小寫</div>
+            <div style="margin-top:6px;">版子名字：<span class="fmt">PIDABC123_lowRiseBarrelJean_dt.zprj</span></div>
+            <div class="note">size 只有 dual core size sets 才加在 dt 後面，我們只有 Women 有（womens／plus），例：PIDABC123_lowRiseBarrelJean_dt_womens.zprj｜GLB 命名含 dt_（Sample Type）：款式 + dt + 顏色｜sizeRange 全小寫</div><div style="margin-top:8px;background:#fff3cd;border-left:4px solid #e0a800;border-radius:4px;padding:8px 10px;font-size:12.5px;line-height:1.75;"><strong>🎨 顏色名命名</strong><br>1 個單字以上：第一個單字首字母小寫、第二個單字首字母大寫，中間沒空格及底線（例：<span class="fmt">wowzerRed</span>、<span class="fmt">aopCX2026xxxx</span>）<br>1 個單字：首字母小寫（例：<span class="fmt">ebony</span>）</div>
           </div>
         </td>
       </tr>
@@ -1971,9 +1971,25 @@
       <span class="sec-tag" style="background:rgba(0,0,0,0.25);">Minimum quality standards for 3D models</span>
     </div>
     <div style="background:#fff;padding:10px 18px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);">
-      V11 July 2026 主要更新：新增 Pressure Map 說明、命名規則統一（ZPRJ/GLB/PNG）、XML/JSON 僅限 Proto 送審、Trims 須放 trim section、10×10 方塊從 2D pattern 移除。可用上方搜尋欄輸入關鍵字查找。
+      <strong style="color:var(--red);">2026/11/17 PDF 更新請見下方「更新重點」；Fit Maps／Grading／GSA &amp; DT／VM 人台穿衣／Exporting Files 五節客人未提供新版，仍為 V11 內容。</strong><br>V11 July 2026 主要更新：新增 Pressure Map 說明、命名規則統一（ZPRJ/GLB/PNG）、XML/JSON 僅限 Proto 送審、Trims 須放 trim section、10×10 方塊從 2D pattern 移除。可用上方搜尋欄輸入關鍵字查找。
     </div>
     <div id="std-content">
+    <div class="std-block" style="border-left:4px solid var(--red);">
+      <div class="std-title">📌 2026/11/17 更新重點（對照 V11 July 2026）</div>
+      <ul class="sop-list">
+        <li><strong>命名規則</strong>：款式／顏色改為首字母小寫（lowerCamel）；GLB 要含 dt_；DT ZPRJ：size 只有 dual core size sets 才加在 dt 後面，我們只有 Women 有（womens／plus）；Proto 可加 _opt1；Trim 我們照舊。詳見下方「命名規則」。</li>
+        <li><strong>3D 結構（11/10）</strong>：Labels 不用放；topstitching 內的 bobbin thread 不用做；布料來不及可用相近布，送審 comment 註明所用布料。</li>
+        <li><strong>Sample Round #1（僅設計審查）可簡化</strong>：turnback hem 不用延伸折邊、feeder trim 可單層、綁帶／蝴蝶結可拆片拼接、雙層片（如領片）可單層、抽繩包覆（原文標題被截斷，疑為 Encase Drawcord）。<strong>3D Fit／GSA／DT 仍須完整結構。</strong>第一輪仍要保留：包覆式鬆緊帶（encased elastic）、口袋袋布、interfacing 屬性。</li>
+        <li><strong>Sample Submission</strong>：Required Comments 新增 3 項（對設計或版型的修改建議、使用的布料、版型沿用已核准 PID 或新開版）；Denim wash 要有真實紋理與破壞細節；Design CAD／Colorway：一個檔含所有 colorway，每個 colorway 各交一個 GLB。</li>
+        <li><strong>PNG</strong>：多個 colorway 時 Colorway 選 ALL 以保持一致；C2S 預設渲右側，不對稱款要勾 left；Design CAD（hollow）渲圖衣服要佔滿 viewport，建議 3"–5" @300 DPI；其他圖人台高度佔滿 viewport，可用 Letter 8.5"×11" @300 DPI。比例、CLO／BW 燈光參數已更新在下方「PNG Render 標準」。</li>
+        <li><strong>Avatar</strong>：送審預設 Basic avatar、Regular pose（另有 A-Pose／T-Pose，各 team 可能要求多個 avatar 或 pose）；其他尺碼段的 Human-Like 仍在與 Alvanon 開發，無日期。</li>
+        <li><strong>Instore Mannequin</strong>：Gallery → Scenes → Fixtures → Mannequins；檔案類型 .AVT／.VSA／.OBJ／.GLB／.FBX；建議使用 Size 10 Geena、Size M Demetri、Size 8 Ella、Size 3T Mika。</li>
+        <li><strong>新增 Case Examples</strong>：Tie/Bow（拆片拼接或實際打結）、Interlining（貼在版片上）、Camisole 肩帶（與實物同構造；binding 用直條折疊片，做不到請告知）。E-band 範例只寫 relaxed spec、含內層共 3 層（新版未見「grainline 需垂直」）。</li>
+        <li><strong>3D Modeling Options</strong>：Fit Mannequin 用於 Proto 開發、Hollow 用於 CAD、Hanging／Instore Mannequin 用於簡報、Flat/Folded 用於包裝。</li>
+        <li><strong>其他</strong>：官方文件 Spark 改稱 PLM（8/26）；10/29 移除 mannequin 的 .ASE 說明，下方 VM 的「Skin Tone ASE」可能已不適用，待確認。</li>
+        <li style="color:var(--red);"><strong>⚠ 未更新</strong>：Fit Maps、Grading、GSA &amp; Digital Twin 送審、Instore Mannequin Dressing、Exporting Files 五節客人未提供新版，以下仍為 V11 內容。</li>
+      </ul>
+    </div>
     <div class="std-block">
       <div class="std-title">Mesh 網格標準</div>
       <ul class="sop-list">
@@ -2062,7 +2078,7 @@
         <li>Graded pattern：aama/dxf + rul</li>
         <li>Excel measurement chart</li>
         <li>PowerPoint evaluation：含符合標準的渲圖，每個尺碼並排</li>
-        <li>GSA Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_gsa_womens.zprj</span></li>
+        <li>GSA Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_gsa_womens.zprj</span></li>
       </ul>
     </div>
     <div class="std-block">
@@ -2073,23 +2089,24 @@
         <li>不做 styling（袖子不折上、不加吊牌）</li>
         <li>PNG：每個顏色正面+背面，Hollow body</li>
         <li>直接上傳 Spark，不需要 PowerPoint eval</li>
-        <li>Source File Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_dt_womens.zprj</span></li>
-        <li>GLB Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_WowzerRed.glb</span></li>
+        <li>Source File Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_dt.zprj</span>（size 只有 dual core size sets 才加在 dt 後面，我們只有 Women）</li>
+        <li>GLB Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_dt_wowzerRed.glb</span>（含 Sample Type）</li>
       </ul>
     </div>
     <div class="std-block">
-      <div class="std-title">命名規則 Naming Convention（V11）</div>
+      <div class="std-title">命名規則 Naming Convention（2026/11/17 更新）</div>
       <ul class="sop-list">
         <li>前三碼必須為大寫字母：<strong>PIDABC123_...</strong></li>
         <li>只能用：字母、數字、底線（_）；不能使用空格、連字號（-）、Unicode</li>
         <li>最大長度：<strong>55 字元</strong></li>
-        <li>款式及顏色首字母大寫（例：LowRiseBarrelJean、WowzerRed）；sizeRange 全小寫</li>
-        <li><strong>Proto ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_proto_r1.zprj</span></li>
-        <li><strong>GSA ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_gsa_womens.zprj</span></li>
-        <li><strong>DT ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_dt_womens.zprj</span></li>
-        <li><strong>GLB：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_LowRiseBarrelJean_WowzerRed.glb</span></li>
-        <li><strong>PNG：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_back_WowzerRed.PNG</span>（Camera：front / rightSide / back）</li>
-        <li><strong>Trim：</strong>必須以 TRM 開頭；格式：TRMXXXX_TrimCode_SZ1_trimType_color</li>
+        <li>款式及顏色：1 個單字以上 → 第一個單字首字母小寫、第二個單字首字母大寫，中間沒空格及底線（例：lowRiseBarrelJean、wowzerRed）；1 個單字 → 首字母小寫（例：ebony）；sizeRange 全小寫</li>
+        <li>Sample Type：Proto、3D Fit、GSA、DT（3D Fit 的檔名寫法新版未提供範例，待向 TD 確認）</li>
+        <li><strong>Proto ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_proto_r1.zprj</span>（需要時才加版本 _opt1）</li>
+        <li><strong>GSA ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_gsa_womens.zprj</span></li>
+        <li><strong>DT ZPRJ：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_dt.zprj</span>（size 只有 dual core size sets 才加在 dt 後面；我們只有 Women 有 womens／plus）</li>
+        <li><strong>GLB：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_lowRiseBarrelJean_dt_wowzerRed.glb</span>（須含 Sample Type）</li>
+        <li><strong>PNG：</strong><span style="font-family:monospace;color:var(--red)">PIDABC123_back_wowzerRed.PNG</span>（Camera：front / rightSide / back）</li>
+        <li><strong>Trim：</strong>必須以 TRM 開頭；格式：TRMXXXX_TrimCode_SZ1_trimType_color（<strong>我們照舊</strong>；新版範例：TRM0LX1_AM20_12A15T_5_zipperPull_silverSprings，size 寫實際數字）</li>
         <li><strong>Fabric：</strong>以 FAS 或 FAB 編號開頭（例：FAS12345_fabricName）</li>
       </ul>
     </div>
@@ -2119,10 +2136,10 @@
       <ul class="sop-list">
         <li>正面、側面、背面；不對稱款加右側</li>
         <li>PNG 透明背景；300 DPI；使用 Crop（Final Render Only）選項</li>
-        <li>比例：3:4（上衣/長褲）／ 1:1（短裙/短褲）／ 1.25:3（長褲/長裙）</li>
-        <li>PNG Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_back_WowzerRed.PNG</span></li>
-        <li><strong>CLO 燈光</strong>：Light 4，Intensity 1.3，Angle 0，Lock to Camera On</li>
-        <li><strong>BW 燈光</strong>：TGT_Lighting01_BW_v01.hdr，V-Ray，CPU，Quality: Best，FOV: 12</li>
+        <li>比例（11/17 更新）：3:4＝長短袖上衣／膝長以上的短褲／短洋裝／有帽款 ｜ 1:1＝短裙／短褲 ｜ 1.25:3＝長褲／長洋裝</li>
+        <li>PNG Naming：<span style="font-family:monospace;color:var(--red)">PIDABC123_back_wowzerRed.PNG</span></li>
+        <li><strong>CLO 燈光</strong>：Light 4，Intensity 1.0–1.3（11/17 更新，舊版 1.3），Angle 0，Lock to Camera On</li>
+        <li><strong>BW 燈光／渲圖</strong>（11/17 更新）：TGT_Lighting01_BW_v01.hdr（勾 Link HDRI to Camera），Ray Trace Render (Local – V-Ray)，Quality: Best，Displacement: High (Edge Length 2)，Texture Maps 300 DPI，Auto Crop ON，DPI 300，<strong>FOV: 5</strong>（舊版 12）</li>
       </ul>
     </div>
     <div class="std-block">
@@ -2255,6 +2272,772 @@
 
 </main>
 
+<script id="sopedit">
+/* ===== SOP 前台編輯模組 =====
+ * 做法：頁面載入時為每個可編輯頁面的「文字區塊／項目／圖片」依內容產生穩定 key，
+ * 前台編輯只記錄「操作」(edit / img / add / del)，存到 Supabase；
+ * 載入時把操作套回原始 HTML。原文被改動時，對不上的操作會列為「衝突」而不會默默蓋掉。
+ */
+(function () {
+  'use strict';
+  if (window.SOPEdit) return;
+
+  var EDITABLE = ['index', 'pytool', 's1', 's2', 's3', 's4', 's5', 's6', 'std'];
+  var INLINE = { A:1, B:1, STRONG:1, I:1, EM:1, U:1, SPAN:1, CODE:1, MARK:1, BR:1, SMALL:1, SUB:1, SUP:1, FONT:1 };
+  var NOHOST = { SCRIPT:1, STYLE:1, BUTTON:1, INPUT:1, SELECT:1, TEXTAREA:1, SVG:1, IMG:1, NOSCRIPT:1 };
+  var ACTS = { copy:1, zoom:1, gopy:1, goto:1, pytab:1 };
+  var BUILD = '2026-11-24';
+
+  var S = {
+    editing: null, sel: null, dirty: false,
+    km: {},      // section -> { key: element }   (原始頁面的元素)
+    base: {},    // section -> { key: 原始 innerHTML }
+    units: {},   // section -> { key: true }      (可複製/刪除的項目與圖片)
+    orph: {},    // section -> [ops]              (原文已更新、無法套用的修改)
+    ver: {},     // section -> 資料庫版本號
+    orig: {},    // imgRef -> 原始圖片 src
+    tableOk: true, applied: {}
+  };
+
+  /* ---------- 小工具 ---------- */
+  function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function fnv(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16);
+  }
+  function imgHash(src) {
+    if (!src) return 'x';
+    var n = src.length, s = n + ':', step = Math.max(1, Math.floor(n / 64));
+    for (var i = 0; i < n; i += step) s += src.substr(i, 12);
+    return fnv(s);
+  }
+  function imgRef(src) { return 'i' + imgHash(src); }
+  function region(k) { return document.getElementById('section-' + k); }
+  function snip(el, n) { return norm(el && el.textContent).slice(0, n || 80); }
+  function hasNonInline(el) {
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+      if (!INLINE[c.tagName] || hasNonInline(c)) return true;
+    }
+    return false;
+  }
+  function isInlineEl(n) { return n.nodeType === 1 && INLINE[n.tagName] && !hasNonInline(n); }
+  function unwrap(el) {
+    var p = el.parentNode; if (!p) return;
+    while (el.firstChild) p.insertBefore(el.firstChild, el);
+    p.removeChild(el);
+  }
+  function sectionOf(el) { var s = el.closest('.section'); return s ? s.id.replace('section-', '') : null; }
+
+  /* ---------- 把內嵌 onclick 轉成 data-act（才能被安全地存取／重建） ---------- */
+  function convertHandlers(root) {
+    var els = root.querySelectorAll('[onclick]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('[data-noedit]')) continue;
+      var v = el.getAttribute('onclick') || '', m;
+      if ((m = v.match(/^\s*copyPath\(this,\s*'((?:[^'\\]|\\.)*)'\s*\)\s*;?\s*$/))) {
+        el.removeAttribute('onclick'); el.setAttribute('data-act', 'copy');
+        var arg = m[1].replace(/\\(.)/g, function (_, ch) { return ch === 'n' ? '\n' : ch === 't' ? '\t' : ch; }), cc = el.cloneNode(true);
+        Array.prototype.slice.call(cc.querySelectorAll('.copy-btn')).forEach(function (x) { x.remove(); });
+        if (norm(arg) !== norm(cc.textContent)) el.setAttribute('data-copy', arg);
+      }
+      else if (/^\s*openLightbox\(this\)\s*;?\s*$/.test(v)) { el.removeAttribute('onclick'); el.setAttribute('data-act', 'zoom'); }
+      else if ((m = v.match(/^\s*goToPyTool\('([a-z0-9]+)'\)\s*;?\s*$/))) { el.removeAttribute('onclick'); el.setAttribute('data-act', 'gopy'); el.setAttribute('data-arg', m[1]); }
+      else if ((m = v.match(/^\s*showSection\('([a-z0-9]+)'\)\s*;?\s*$/))) { el.removeAttribute('onclick'); el.setAttribute('data-act', 'goto'); el.setAttribute('data-arg', m[1]); }
+      else if ((m = v.match(/^\s*switchPyTool\('([a-z0-9]+)'\)\s*;?\s*$/))) { el.removeAttribute('onclick'); el.setAttribute('data-act', 'pytab'); el.setAttribute('data-arg', m[1]); }
+    }
+  }
+
+  /* ---------- 標記「可編輯文字區塊(host)」與「項目(unit)」 ---------- */
+  function wrapRuns(E) {
+    var flex = false;
+    try { flex = /flex|grid/.test(getComputedStyle(E).display || ''); } catch (e) {}
+    var run = [];
+    function hasText(n) { return n.nodeType === 3 ? !!norm(n.nodeValue) : !!norm(n.textContent); }
+    function flush() {
+      if (run.length && run.some(hasText)) {
+        var sp = document.createElement('span');
+        sp.className = 'sopedit-run'; sp.setAttribute('data-sh', '1');
+        run[0].parentNode.insertBefore(sp, run[0]);
+        run.forEach(function (n) { sp.appendChild(n); });
+      }
+      run = [];
+    }
+    Array.prototype.slice.call(E.childNodes).forEach(function (n) {
+      if (n.nodeType === 8) return;
+      if (n.nodeType === 3 || isInlineEl(n)) {
+        if (flex && n.nodeType === 1) { flush(); if (norm(n.textContent) && !(n.classList && n.classList.contains('copy-btn'))) n.setAttribute('data-sh', '1'); return; }
+        run.push(n);
+        if (flex && n.nodeType === 3) flush();
+      } else flush();
+    });
+    flush();
+  }
+
+  function isUnit(E, reg) {
+    if (E === reg || E.closest('[data-noedit],[data-sopedit-ui]')) return false;
+    var t = E.tagName;
+    if (t === 'IMG') return true;
+    if (t === 'LI' || t === 'TR') return true;
+    if (E.classList && E.classList.contains('std-block')) return true;
+    if (t === 'DIV' || t === 'P') {
+      var p = E.parentElement;
+      if (!p || p === reg) return false;
+      var n = 0;
+      for (var c = p.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === t && c.className === E.className) n++;
+      return n >= 2 && (!!norm(E.textContent) || !!E.querySelector('img'));
+    }
+    return false;
+  }
+
+  function prepare(root, reg) {
+    var list = [];
+    if (root !== reg) list.push(root);
+    Array.prototype.push.apply(list, root.querySelectorAll('*'));
+    list.forEach(function (E) {
+      if (E.closest('[data-noedit],[data-sopedit-ui]')) return;
+      if (NOHOST[E.tagName] || INLINE[E.tagName]) return;
+      if (E.hasAttribute('data-sh')) return;
+      var hasBlock = false;
+      for (var c = E.firstElementChild; c; c = c.nextElementSibling) if (!isInlineEl(c)) { hasBlock = true; break; }
+      if (!hasBlock) { if (norm(E.textContent)) E.setAttribute('data-sh', '1'); }
+      else wrapRuns(E);
+    });
+    var all = [];
+    if (root !== reg) all.push(root);
+    Array.prototype.push.apply(all, root.querySelectorAll('*'));
+    all.forEach(function (E) { if (isUnit(E, reg)) E.setAttribute('data-u', '1'); });
+  }
+
+  /* ---------- 乾淨化（把編輯用的暫時屬性拿掉） ---------- */
+  function cleanInner(el) {
+    var c = el.cloneNode(true);
+    scrub(c);
+    return c.innerHTML;
+  }
+  function scrub(c) {
+    var all = [c].concat(Array.prototype.slice.call(c.querySelectorAll('*')));
+    all.forEach(function (n) {
+      ['contenteditable', 'spellcheck', 'data-sel', 'data-bk', 'data-sh', 'data-u', 'data-new', 'data-newimg'].forEach(function (a) { n.removeAttribute(a); });
+      if (n.classList && n.classList.contains('copied')) n.classList.remove('copied');
+      if (n.getAttribute && n.getAttribute('class') === '') n.removeAttribute('class');
+    });
+    Array.prototype.slice.call(c.querySelectorAll('mark')).forEach(unwrap);
+    Array.prototype.slice.call(c.querySelectorAll('.copy-btn')).forEach(function (n) { n.textContent = '📋'; });
+  }
+  function cleanOuter(el, newImgs) {
+    var c = el.cloneNode(true);
+    scrub(c);
+    Array.prototype.slice.call(c.querySelectorAll('img')).concat(c.tagName === 'IMG' ? [c] : []).forEach(function (im) {
+      var src = im.getAttribute('src') || '';
+      if (!src) return;
+      var ref = imgRef(src);
+      if (!S.orig[ref] && newImgs) newImgs[ref] = src;
+      im.removeAttribute('src'); im.setAttribute('data-imgref', ref);
+    });
+    return c.outerHTML;
+  }
+
+  /* ---------- 初始化某一頁：轉換處理器、標記區塊、產生 key ---------- */
+  function initSection(k, reg) {
+    convertHandlers(reg);
+    prepare(reg, reg);
+    var counts = {}, km = {}, base = {}, units = {};
+    var els = reg.querySelectorAll('[data-sh],[data-u],img');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('[data-noedit],[data-sopedit-ui]')) continue;
+      var imgs = el.tagName === 'IMG' ? [el] : Array.prototype.slice.call(el.querySelectorAll('img'));
+      var sig = el.tagName + '|' + norm(el.textContent) + '|' + imgs.map(function (im) { return imgHash(im.getAttribute('src')); }).join(',');
+      var h = fnv(sig); counts[h] = (counts[h] || 0) + 1;
+      var key = h + '.' + counts[h];
+      el.setAttribute('data-bk', key); km[key] = el;
+      if (el.hasAttribute('data-sh')) base[key] = cleanInner(el);
+      if (el.hasAttribute('data-u')) units[key] = true;
+      if (el.tagName === 'IMG') { var src = el.getAttribute('src'); if (src) S.orig[imgRef(src)] = src; }
+    }
+    S.km[k] = km; S.base[k] = base; S.units[k] = units; S.orph[k] = S.orph[k] || [];
+  }
+
+  /* ---------- 安全過濾（資料庫是公開可寫的，所以套用前一律過濾） ---------- */
+  var OK_TAGS = {};
+  'A B STRONG I EM U SPAN CODE BR SMALL SUB SUP DIV P UL OL LI TABLE THEAD TBODY TR TH TD H1 H2 H3 H4 H5 H6 IMG'.split(' ').forEach(function (t) { OK_TAGS[t] = 1; });
+  var OK_PROPS = {};
+  ('color background background-color font-size font-weight font-style font-family text-decoration text-align line-height white-space word-break overflow-wrap ' +
+   'margin margin-top margin-bottom margin-left margin-right padding padding-top padding-bottom padding-left padding-right ' +
+   'border border-top border-bottom border-left border-right border-color border-width border-style border-radius box-shadow ' +
+   'display flex flex-shrink flex-grow flex-wrap flex-direction gap align-items align-self justify-content width max-width min-width height max-height min-height ' +
+   'overflow overflow-x overflow-y cursor vertical-align list-style list-style-type letter-spacing text-transform opacity text-indent transition').split(' ').forEach(function (p) { OK_PROPS[p] = 1; });
+
+  function cleanStyle(s) {
+    var parts = String(s).split(';'), keep = [], allOk = true;
+    parts.forEach(function (d) {
+      if (!norm(d)) return;
+      var i = d.indexOf(':'); if (i < 0) { allOk = false; return; }
+      var p = d.slice(0, i).trim().toLowerCase(), v = d.slice(i + 1).trim();
+      if (OK_PROPS[p] && !/url\s*\(|expression|javascript:|@import|behavior|\\|<|>/i.test(v)) keep.push(d); else allOk = false;
+    });
+    return allOk ? String(s) : keep.join(';');
+  }
+
+  function sanitizeWalk(node, imgMap) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+      if (ch.nodeType === 8) { node.removeChild(ch); return; }
+      if (ch.nodeType !== 1) return;
+      var tag = ch.tagName;
+      if (tag === 'MARK') { sanitizeWalk(ch, imgMap); unwrap(ch); return; }
+      if (!OK_TAGS[tag]) { node.removeChild(ch); return; }
+      Array.prototype.slice.call(ch.attributes).forEach(function (a) {
+        var n = a.name.toLowerCase(), v = a.value, ok = false;
+        if (n === 'class') { var t = v.split(/\s+/).filter(function (x) { return /^[A-Za-z0-9_-]+$/.test(x); }).join(' '); if (t) { ch.setAttribute('class', t); ok = true; } }
+        else if (n === 'style') { var st = cleanStyle(v); if (norm(st)) { ch.setAttribute('style', st); ok = true; } }
+        else if (n === 'title' || n === 'colspan' || n === 'rowspan') ok = true;
+        else if (n === 'alt' && tag === 'IMG') ok = true;
+        else if (n === 'data-imgref' && tag === 'IMG') ok = true;
+        else if (n === 'href' && tag === 'A') {
+          if (/^(https?:\/\/|mailto:)/i.test(v.trim())) { ch.setAttribute('href', v.trim()); ok = true; }
+        }
+        else if ((n === 'target' || n === 'rel') && tag === 'A') ok = true;
+        else if (n === 'data-act') ok = !!ACTS[v];
+        else if (n === 'data-arg') ok = /^[a-z0-9]{1,12}$/.test(v);
+        else if (n === 'data-copy') ok = v.length <= 400;
+        if (!ok) ch.removeAttribute(a.name);
+      });
+      if (tag === 'A' && ch.hasAttribute('href')) { ch.setAttribute('target', '_blank'); ch.setAttribute('rel', 'noopener noreferrer'); }
+      if (tag === 'IMG') {
+        var ref = ch.getAttribute('data-imgref'), src = ref && (imgMap[ref] || S.orig[ref]);
+        if (!src && ch.getAttribute('src') && /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(ch.getAttribute('src'))) src = ch.getAttribute('src');
+        if (!src || !/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(src)) { node.removeChild(ch); return; }
+        ch.setAttribute('src', src); ch.removeAttribute('data-imgref');
+        return;
+      }
+      sanitizeWalk(ch, imgMap);
+    });
+  }
+  function sanitize(html, imgMap) {
+    var t = document.createElement('template');
+    t.innerHTML = html;
+    sanitizeWalk(t.content, imgMap || {});
+    return t;
+  }
+
+  /* ---------- 套用操作 ---------- */
+  function applyOps(k, ops, imgMap) {
+    var km = S.km[k]; if (!km) return;
+    var order = { edit: 0, img: 1, add: 2, del: 3 };
+    var sorted = ops.map(function (o, i) { return { o: o, i: i }; })
+      .sort(function (a, b) { return (order[a.o.t] - order[b.o.t]) || (a.i - b.i); });
+    var reg = region(k);
+    sorted.forEach(function (x) {
+      var op = x.o;
+      try {
+        if (op.t === 'edit') {
+          var el = km[op.k]; if (!el) return orphan(k, op);
+          el.innerHTML = sanitize(op.html, imgMap).innerHTML;
+        } else if (op.t === 'img') {
+          var im = km[op.k], src = imgMap[op.ref] || S.orig[op.ref];
+          if (!im || !src || !/^data:image\//i.test(src)) return orphan(k, op);
+          im.setAttribute('src', src); im.setAttribute('data-newimg', '1');
+        } else if (op.t === 'add') {
+          var anchor = km[op.after]; if (!anchor) return orphan(k, op);
+          var t = sanitize(op.html, imgMap), nu = t.content.firstElementChild;
+          if (!nu) return orphan(k, op);
+          nu.setAttribute('data-new', '1'); nu.setAttribute('data-u', '1');
+          var ref = anchor;
+          while (ref.nextElementSibling && ref.nextElementSibling.hasAttribute('data-new')) ref = ref.nextElementSibling;
+          ref.parentNode.insertBefore(nu, ref.nextSibling);
+          prepare(nu, reg);
+        } else if (op.t === 'del') {
+          var d = km[op.k]; if (!d) return orphan(k, op);
+          if (d.parentNode) d.parentNode.removeChild(d);
+        }
+      } catch (e) { orphan(k, op); }
+    });
+  }
+  function orphan(k, op) { (S.orph[k] = S.orph[k] || []).push(op); }
+
+  /* ---------- 由目前畫面算出操作清單 ---------- */
+  function computeOps(k) {
+    var reg = region(k), ops = [], newImgs = {};
+    // 文字修改
+    var hosts = reg.querySelectorAll('[data-sh][data-bk]');
+    for (var i = 0; i < hosts.length; i++) {
+      var h = hosts[i];
+      if (h.closest('[data-new]')) continue;
+      var key = h.getAttribute('data-bk'), cur = cleanInner(h), b = S.base[k][key];
+      if (b !== undefined && cur !== b) ops.push({ t: 'edit', k: key, base: b, html: cur });
+    }
+    // 換圖
+    var ims = reg.querySelectorAll('img[data-bk]');
+    for (i = 0; i < ims.length; i++) {
+      var im = ims[i];
+      if (im.closest('[data-new]')) continue;
+      var src = im.getAttribute('src') || '', ref = imgRef(src);
+      if (!S.orig[ref]) { newImgs[ref] = src; ops.push({ t: 'img', k: im.getAttribute('data-bk'), ref: ref }); }
+    }
+    // 新增
+    var news = reg.querySelectorAll('[data-new]');
+    for (i = 0; i < news.length; i++) {
+      var n = news[i];
+      if (n.parentElement && n.parentElement.closest('[data-new]')) continue;
+      var prev = n.previousElementSibling;
+      while (prev && !prev.hasAttribute('data-bk')) prev = prev.previousElementSibling;
+      if (!prev) continue; // 沒有可當錨點的原始項目（不應發生）
+      ops.push({ t: 'add', after: prev.getAttribute('data-bk'), html: cleanOuter(n, newImgs), text: snip(n) });
+    }
+    // 刪除（只記錄被移除的最上層項目）
+    var km = S.km[k];
+    Object.keys(S.units[k]).forEach(function (key) {
+      var el = km[key];
+      if (el && !el.isConnected && el.parentElement === null) ops.push({ t: 'del', k: key, text: snip(el) });
+    });
+    // 保留原文已更新而無法套用的舊修改（避免儲存時默默消失）
+    (S.orph[k] || []).forEach(function (o) { ops.push(o); });
+    return { ops: ops, newImgs: newImgs };
+  }
+
+  /* ---------- Supabase ---------- */
+  function sb(path, o) {
+    o = o || {};
+    var h = Object.assign({}, SB_HEADERS);
+    if (o.prefer) h['Prefer'] = o.prefer;
+    return fetch(SB_URL + '/rest/v1/' + path, { method: o.method || 'GET', headers: h, body: o.body !== undefined ? JSON.stringify(o.body) : undefined })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          if (!r.ok) { var err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; err.data = data; throw err; }
+          return data;
+        });
+      });
+  }
+
+  function persist(k, ops, newImgs) {
+    var p = Promise.resolve();
+    var refs = Object.keys(newImgs || {});
+    if (refs.length) p = sb('sop_images?on_conflict=ref', { method: 'POST', body: refs.map(function (r) { return { ref: r, data: newImgs[r] }; }), prefer: 'resolution=ignore-duplicates,return=minimal' });
+    return p.then(function () {
+      if (!ops.length) {
+        if (S.ver[k] == null) return;
+        return sb('sop_edits?section_key=eq.' + k, { method: 'DELETE' }).then(function () { delete S.ver[k]; });
+      }
+      var txt = JSON.stringify(ops);
+      var save;
+      if (S.ver[k] == null) {
+        save = sb('sop_edits', { method: 'POST', body: { section_key: k, ops: txt, version: 1 }, prefer: 'return=minimal' })
+          .then(function () { S.ver[k] = 1; }, function (e) { if (e.status === 409) throw new Error('conflict'); throw e; });
+      } else {
+        save = sb('sop_edits?section_key=eq.' + k + '&version=eq.' + S.ver[k], { method: 'PATCH', body: { ops: txt, version: S.ver[k] + 1, updated_at: new Date().toISOString() }, prefer: 'return=representation' })
+          .then(function (r) { if (!r || !r.length) throw new Error('conflict'); S.ver[k]++; });
+      }
+      return save.then(function () {
+        return sb('sop_edit_history', { method: 'POST', body: { section_key: k, ops: txt }, prefer: 'return=minimal' }).catch(function () {});
+      });
+    });
+  }
+
+  /* ---------- 載入並套用 ---------- */
+  function start() {
+    return sb('sop_edits?select=section_key,ops,version').then(function (rows) {
+      var parsed = {}, refs = {};
+      (rows || []).forEach(function (r) {
+        var ops; try { ops = JSON.parse(r.ops); } catch (e) { return; }
+        if (!Array.isArray(ops)) return;
+        parsed[r.section_key] = ops; S.ver[r.section_key] = r.version;
+        ops.forEach(function (o) {
+          if (o.t === 'img' && o.ref) refs[o.ref] = 1;
+          if (o.t === 'add') { var m = String(o.html).match(/data-imgref="([A-Za-z0-9]+)"/g) || []; m.forEach(function (s) { refs[s.replace(/.*="|"/g, '')] = 1; }); }
+        });
+      });
+      var need = Object.keys(refs).filter(function (r) { return !S.orig[r]; });
+      var imgP = need.length ? sb('sop_images?select=ref,data&ref=in.(' + need.join(',') + ')') : Promise.resolve([]);
+      return imgP.then(function (imgRows) {
+        var map = {}; (imgRows || []).forEach(function (r) { map[r.ref] = r.data; });
+        Object.keys(parsed).forEach(function (k) { if (S.km[k]) applyOps(k, parsed[k], map); });
+        refreshAfterApply();
+      });
+    }).catch(function (e) {
+      if (e && (e.status === 404 || (e.data && /relation|schema cache|does not exist/i.test(JSON.stringify(e.data))))) S.tableOk = false;
+      if (window.console) console.warn('[SOPEdit] 載入前台編輯失敗：', e && e.message);
+    });
+  }
+
+  function refreshAfterApply() {
+    S.applied = {};
+    EDITABLE.forEach(function (k) { if (S.orph[k] && S.orph[k].length) showBanner(k); });
+    setTimeout(function () {
+      try {
+        if (typeof keywordIndex !== 'undefined') { keywordIndex.length = 0; stdKeywordIndex.length = 0; }
+        var std = document.getElementById('section-std'), hid = std && std.style.display === 'none';
+        if (hid) std.style.display = 'block';
+        buildKeywordIndex();
+        if (hid) std.style.display = 'none';
+      } catch (e) {}
+    }, 500);
+  }
+
+  /* ---------- UI ---------- */
+  function h(tag, attrs, html) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var toastT;
+  function toast(msg, ms) {
+    var t = document.getElementById('se-toast');
+    if (!t) { t = h('div', { id: 'se-toast', 'data-sopedit-ui': '1' }); document.body.appendChild(t); }
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 3200);
+  }
+  function modal(title, body) {
+    var o = h('div', { class: 'se-overlay', 'data-sopedit-ui': '1' },
+      '<div class="se-modal"><div class="se-mh"><b>' + esc(title) + '</b><button class="se-x">✕</button></div><div class="se-mb"></div></div>');
+    o.querySelector('.se-mb').appendChild(typeof body === 'string' ? h('div', {}, body) : body);
+    o.addEventListener('click', function (e) { if (e.target === o || e.target.classList.contains('se-x')) o.remove(); });
+    document.body.appendChild(o);
+    return o;
+  }
+
+  function buildUI() {
+    var css = h('style', {}, [
+      'body.sopedit-on [data-sh]{outline:1px dashed rgba(34,85,170,.45);outline-offset:1px;cursor:text}',
+      'body.sopedit-on [data-sh]:focus{outline:2px solid #2255AA;background:rgba(255,245,157,.35)}',
+      'body.sopedit-on [data-sel]{outline:2px solid #CC0000 !important;outline-offset:2px}',
+      'body.sopedit-on img[data-u]{cursor:pointer}',
+      '#se-toggle{position:fixed;right:18px;bottom:18px;z-index:9000;background:#2e2e2e;color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:13px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}',
+      '#se-toggle:hover{background:#CC0000}',
+      '#se-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9001;background:#2e2e2e;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;display:none;flex-wrap:wrap;gap:6px;align-items:center;max-width:96vw;box-shadow:0 4px 18px rgba(0,0,0,.4)}',
+      '#se-bar button{background:#444;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12.5px}',
+      '#se-bar button:hover{background:#666}#se-bar button.se-pri{background:#CC0000}',
+      '#se-bar .se-label{max-width:260px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '#se-bar .se-sep{width:1px;height:20px;background:#666}',
+      '#se-toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:10001;background:#222;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;display:none;max-width:90vw}',
+      '.se-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:flex;align-items:center;justify-content:center}',
+      '.se-modal{background:#fff;border-radius:10px;max-width:760px;width:92vw;max-height:84vh;display:flex;flex-direction:column}',
+      '.se-mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ddd}',
+      '.se-mh .se-x{background:none;border:none;font-size:16px;cursor:pointer}',
+      '.se-mb{padding:14px 16px;overflow:auto;font-size:13px;line-height:1.7}',
+      '.se-banner{background:#fff3cd;border-left:4px solid #e0a800;padding:9px 12px;border-radius:4px;margin-bottom:12px;font-size:13px}',
+      '.se-banner button{margin-left:8px;padding:3px 10px;cursor:pointer}',
+      '.se-row{border:1px solid #ddd;border-radius:6px;padding:8px 10px;margin-bottom:8px}',
+      '.se-row small{color:#888}'
+    ].join('\n'));
+    document.head.appendChild(css);
+
+    var tg = h('button', { id: 'se-toggle', 'data-sopedit-ui': '1' }, '✏️ 編輯本頁');
+    tg.addEventListener('click', enterEdit);
+    document.body.appendChild(tg);
+
+    var bar = h('div', { id: 'se-bar', 'data-sopedit-ui': '1' },
+      '<span class="se-label" id="se-label">點文字直接改；點項目或圖片可複製／刪除</span>' +
+      '<button class="se-pri" data-se="save">💾 儲存</button>' +
+      '<button data-se="clone">＋ 複製此項</button><button data-se="del">🗑 刪除</button><button data-se="up">⬆ 上一層</button>' +
+      '<button data-se="img">🖼 換圖</button><button data-se="link">🔗 連結</button><span class="se-sep"></span>' +
+      '<button data-se="hist">🕘 版本</button><button data-se="export">📤 匯出</button><button data-se="clear">🧹 清除本頁紀錄</button>' +
+      '<button data-se="revert">↩ 放棄變更</button><button data-se="exit">✕ 結束</button>');
+    bar.addEventListener('mousedown', function (e) { if (e.target.tagName === 'BUTTON') e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-se]'); if (!b) return;
+      var f = ACT[b.getAttribute('data-se')]; if (f) f();
+    });
+    document.body.appendChild(bar);
+    var fi = h('input', { type: 'file', accept: 'image/*', id: 'se-file', style: 'display:none', 'data-sopedit-ui': '1' });
+    fi.addEventListener('change', function () { if (fi.files[0]) replaceImage(fi.files[0]); fi.value = ''; });
+    document.body.appendChild(fi);
+  }
+
+  /* ---------- 編輯模式 ---------- */
+  function activeKey() {
+    var s = document.querySelector('.section.active');
+    return s ? s.id.replace('section-', '') : null;
+  }
+  function setEditable(root, on) {
+    var hs = root.querySelectorAll('[data-sh]');
+    for (var i = 0; i < hs.length; i++) {
+      if (on) { hs[i].setAttribute('contenteditable', 'true'); hs[i].setAttribute('spellcheck', 'false'); }
+      else { hs[i].removeAttribute('contenteditable'); hs[i].removeAttribute('spellcheck'); }
+      var cb = hs[i].querySelectorAll('.copy-btn');
+      for (var j = 0; j < cb.length; j++) { if (on) cb[j].setAttribute('contenteditable', 'false'); else cb[j].removeAttribute('contenteditable'); }
+    }
+  }
+  function enterEdit() {
+    if (S.editing) return;
+    var k = activeKey();
+    if (!k || EDITABLE.indexOf(k) < 0) { toast('這一頁有自己的編輯功能（人台／特殊外觀紀錄），不使用前台編輯'); return; }
+    if (!S.km[k]) { toast('此頁尚未準備好'); return; }
+    S.editing = k; S.dirty = false;
+    document.body.classList.add('sopedit-on');
+    setEditable(region(k), true);
+    document.getElementById('se-bar').style.display = 'flex';
+    document.getElementById('se-toggle').style.display = 'none';
+    if (!S.tableOk) toast('資料庫還沒建立前台編輯的資料表，可以編輯但無法儲存（請先執行 SQL）', 6000);
+  }
+  function exitEdit(force) {
+    if (!S.editing) return;
+    if (S.dirty && !force && !confirm('有尚未儲存的修改，結束會放棄這些修改（頁面會重新整理）。確定結束？')) return;
+    if (S.dirty) { location.reload(); return; }
+    setEditable(region(S.editing), false);
+    select(null);
+    document.body.classList.remove('sopedit-on');
+    document.getElementById('se-bar').style.display = 'none';
+    document.getElementById('se-toggle').style.display = 'block';
+    S.editing = null;
+  }
+  function select(el) {
+    if (S.sel) S.sel.removeAttribute('data-sel');
+    S.sel = el || null;
+    var lb = document.getElementById('se-label');
+    if (el) { el.setAttribute('data-sel', '1'); if (lb) lb.textContent = '已選取：' + el.tagName.toLowerCase() + '｜' + (snip(el, 24) || '(圖片)'); }
+    else if (lb) lb.textContent = '點文字直接改；點項目或圖片可複製／刪除';
+  }
+
+  /* ---------- 操作 ---------- */
+  function cloneSel() {
+    var u = S.sel;
+    if (!u || u.tagName === 'IMG') { toast('請先點選要複製的項目（圖片不能複製）'); return; }
+    var c = u.cloneNode(true);
+    [c].concat(Array.prototype.slice.call(c.querySelectorAll('*'))).forEach(function (n) { n.removeAttribute('data-bk'); n.removeAttribute('data-sel'); });
+    c.setAttribute('data-new', '1'); c.setAttribute('data-u', '1');
+    u.parentNode.insertBefore(c, u.nextSibling);
+    prepare(c, region(S.editing));
+    setEditable(c, true);
+    S.dirty = true; select(c);
+  }
+  function delSel() {
+    var u = S.sel;
+    if (!u) { toast('請先點選要刪除的項目或圖片'); return; }
+    if (!confirm('確定刪除這個項目？（按「儲存」後才會生效）')) return;
+    select(null);
+    u.parentNode.removeChild(u);
+    S.dirty = true;
+  }
+  function selUp() {
+    var u = S.sel; if (!u) { toast('請先點選項目'); return; }
+    var p = u.parentElement && u.parentElement.closest('[data-u]');
+    if (p && region(S.editing).contains(p)) select(p); else toast('已經是最上層');
+  }
+  function compress(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onerror = rej;
+      fr.onload = function () {
+        var im = new Image();
+        im.onerror = rej;
+        im.onload = function () {
+          var w = im.width, hh = im.height, M = 1000;
+          if (w > M) { hh = Math.round(hh * M / w); w = M; }
+          var c = document.createElement('canvas'); c.width = w; c.height = hh;
+          c.getContext('2d').drawImage(im, 0, 0, w, hh);
+          res(c.toDataURL('image/jpeg', 0.78));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function replaceImage(file) {
+    var u = S.sel;
+    if (!u || u.tagName !== 'IMG') { toast('請先點選要換掉的圖片'); return; }
+    compress(file).then(function (data) {
+      u.setAttribute('src', data); u.setAttribute('data-newimg', '1'); S.dirty = true; toast('已換圖，記得按「儲存」');
+    }).catch(function () { toast('讀取圖片失敗'); });
+  }
+  function pickImage() {
+    if (!S.sel || S.sel.tagName !== 'IMG') { toast('請先點選要換掉的圖片（也可以點圖片後直接 Ctrl+V 貼上新圖）'); return; }
+    document.getElementById('se-file').click();
+  }
+  function linkAction() {
+    var sel = window.getSelection ? window.getSelection() : null;
+    var node = sel && sel.anchorNode, a = node && (node.nodeType === 1 ? node : node.parentElement);
+    a = a && a.closest ? a.closest('a') : null;
+    var url = prompt('連結網址（http(s):// 或 mailto:開頭）\n留空＝移除連結', a ? (a.getAttribute('href') || '') : 'https://');
+    if (url === null) return;
+    url = url.trim();
+    if (!url) { if (a) unwrap(a); else document.execCommand('unlink'); S.dirty = true; return; }
+    if (!/^(https?:\/\/|mailto:)/i.test(url)) { toast('只接受 http(s):// 或 mailto: 開頭的網址'); return; }
+    if (a) {
+      a.setAttribute('href', url); a.removeAttribute('data-act'); a.removeAttribute('data-arg');
+      a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer');
+    } else if (sel && !sel.isCollapsed) {
+      document.execCommand('createLink', false, url);
+      region(S.editing).querySelectorAll('a[href]').forEach(function (x) { if (!x.getAttribute('target')) { x.setAttribute('target', '_blank'); x.setAttribute('rel', 'noopener noreferrer'); } });
+    } else { toast('請先用滑鼠選取要加連結的文字'); return; }
+    S.dirty = true;
+  }
+
+  function save() {
+    var k = S.editing; if (!k) return Promise.resolve();
+    var r = computeOps(k);
+    toast('儲存中…', 8000);
+    return persist(k, r.ops, r.newImgs).then(function () {
+      S.dirty = false;
+      toast(r.ops.length ? '✓ 已儲存（共 ' + r.ops.length + ' 筆修改）' : '✓ 已儲存（本頁目前沒有修改）');
+    }).catch(function (e) {
+      if (e && e.message === 'conflict') toast('儲存失敗：別人剛修改過這一頁。請先匯出或複製你的內容，再重新整理頁面。', 8000);
+      else if (e && (e.status === 404 || (e.data && /relation|schema cache|does not exist/i.test(JSON.stringify(e.data))))) toast('儲存失敗：資料庫還沒建立前台編輯的資料表（請先執行 SQL）', 8000);
+      else toast('儲存失敗：' + (e && e.message), 8000);
+    });
+  }
+
+  function exportAll() {
+    return sb('sop_edits?select=*').then(function (rows) {
+      var out = { tool: 'tgt-sop-edits', build: BUILD, exported_at: new Date().toISOString(), sections: {}, images: {} }, refs = {};
+      (rows || []).forEach(function (r) {
+        var ops = []; try { ops = JSON.parse(r.ops); } catch (e) {}
+        out.sections[r.section_key] = { version: r.version, updated_at: r.updated_at, ops: ops };
+        ops.forEach(function (o) {
+          if (o.ref) refs[o.ref] = 1;
+          if (o.t === 'add') (String(o.html).match(/data-imgref="([A-Za-z0-9]+)"/g) || []).forEach(function (s) { refs[s.replace(/.*="|"/g, '')] = 1; });
+        });
+      });
+      var need = Object.keys(refs).filter(function (x) { return !S.orig[x]; });
+      return (need.length ? sb('sop_images?select=ref,data&ref=in.(' + need.join(',') + ')') : Promise.resolve([])).then(function (imgs) {
+        (imgs || []).forEach(function (r) { out.images[r.ref] = r.data; });
+        var blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
+        var a = h('a', { href: URL.createObjectURL(blob), download: 'tgt-sop-edits-' + new Date().toISOString().slice(0, 10) + '.json' });
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('已匯出 ' + Object.keys(out.sections).length + ' 個頁面的前台修改');
+      });
+    }).catch(function (e) { toast('匯出失敗：' + (e && e.message), 6000); });
+  }
+
+  function clearSection() {
+    var k = S.editing; if (!k) return;
+    if (!confirm('清除「這一頁」所有前台修改紀錄（含版本紀錄）？\n請確認已匯出、或已把要保留的修改寫回 HTML。此動作無法復原。')) return;
+    sb('sop_edits?section_key=eq.' + k, { method: 'DELETE' })
+      .then(function () { return sb('sop_edit_history?section_key=eq.' + k, { method: 'DELETE' }); })
+      .then(function () { S.dirty = false; location.reload(); })
+      .catch(function (e) { toast('清除失敗：' + (e && e.message), 6000); });
+  }
+
+  function showHistory() {
+    var k = S.editing; if (!k) return;
+    sb('sop_edit_history?section_key=eq.' + k + '&select=id,saved_at,ops&order=id.desc&limit=20').then(function (rows) {
+      var box = h('div', {});
+      if (!rows || !rows.length) box.innerHTML = '這一頁還沒有版本紀錄。';
+      (rows || []).forEach(function (r) {
+        var n = 0; try { n = JSON.parse(r.ops).length; } catch (e) {}
+        var row = h('div', { class: 'se-row' }, '<b>#' + r.id + '</b> <small>' + esc(String(r.saved_at).replace('T', ' ').slice(0, 19)) + '</small>｜' + n + ' 筆修改 <button>還原成這一版</button>');
+        row.querySelector('button').addEventListener('click', function () {
+          if (!confirm('還原成 #' + r.id + '？目前這一頁已儲存的修改會被取代。')) return;
+          var ops = JSON.parse(r.ops);
+          persist(k, ops, {}).then(function () { S.dirty = false; location.reload(); }).catch(function (e) { toast('還原失敗：' + (e && e.message), 6000); });
+        });
+        box.appendChild(row);
+      });
+      modal('這一頁的版本紀錄（最近 20 筆）', box);
+    }).catch(function (e) { toast('讀取版本紀錄失敗：' + (e && e.message), 6000); });
+  }
+
+  function showBanner(k) {
+    var reg = region(k); if (!reg || reg.querySelector('.se-banner')) return;
+    var n = S.orph[k].length;
+    var b = h('div', { class: 'se-banner', 'data-sopedit-ui': '1' }, '⚠ 這一頁有 <b>' + n + '</b> 筆前台修改無法套用（原文已被更新，需要人工確認）<button>查看</button>');
+    b.querySelector('button').addEventListener('click', function () {
+      var box = h('div', {});
+      S.orph[k].forEach(function (o) {
+        var line = o.t === 'edit' ? '<small>修改文字</small><br>原文：' + esc(norm(o.base).replace(/<[^>]+>/g, '').slice(0, 200)) + '<br>你改成：' + esc(norm(o.html).replace(/<[^>]+>/g, '').slice(0, 200))
+          : o.t === 'add' ? '<small>新增項目</small><br>' + esc(o.text || '') : o.t === 'del' ? '<small>刪除項目</small><br>' + esc(o.text || '') : '<small>換圖</small>';
+        box.appendChild(h('div', { class: 'se-row' }, line));
+      });
+      var bt = h('button', {}, '全部放棄這些修改');
+      bt.addEventListener('click', function () {
+        if (!confirm('放棄這些無法套用的修改？')) return;
+        var keep = computeOps(k).ops.filter(function (o) { return S.orph[k].indexOf(o) < 0; });
+        persist(k, keep, {}).then(function () { location.reload(); });
+      });
+      box.appendChild(bt);
+      modal('無法套用的前台修改', box);
+    });
+    reg.insertBefore(b, reg.firstChild);
+  }
+
+  var ACT = { save: save, clone: cloneSel, del: delSel, up: selUp, img: pickImage, link: linkAction, hist: showHistory, export: exportAll, clear: clearSection,
+    revert: function () { if (!S.dirty || confirm('放棄所有尚未儲存的修改？（頁面會重新整理）')) { S.dirty = false; location.reload(); } },
+    exit: function () { exitEdit(false); } };
+
+  /* ---------- 事件 ---------- */
+  function runAct(el) {
+    var act = el.getAttribute('data-act'), arg = el.getAttribute('data-arg');
+    try {
+      if (act === 'copy') {
+        var dc = el.getAttribute('data-copy');
+        if (dc == null) {
+          var c = el.cloneNode(true);
+          Array.prototype.slice.call(c.querySelectorAll('.copy-btn')).forEach(function (x) { x.remove(); });
+          dc = norm(c.textContent);
+        }
+        copyPath(el, dc);
+      } else if (act === 'zoom') openLightbox(el);
+      else if (act === 'gopy') goToPyTool(arg);
+      else if (act === 'goto') showSection(arg);
+      else if (act === 'pytab') switchPyTool(arg);
+    } catch (e) { if (window.console) console.warn(e); }
+  }
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (S.editing) {
+        var reg = region(S.editing);
+        if (reg && reg.contains(t)) {
+          if (t.closest('a')) e.preventDefault();
+          var pt = t.closest('[data-act="pytab"]');
+          if (pt) { runAct(pt); return; }
+          var img = t.tagName === 'IMG' ? t : null;
+          select(img || t.closest('[data-u]'));
+        }
+        return;
+      }
+      for (var n = t; n && n !== document; n = n.parentElement) if (n.hasAttribute && n.hasAttribute('data-act')) runAct(n);
+    }, true);
+    document.addEventListener('input', function (e) { if (S.editing && region(S.editing).contains(e.target)) S.dirty = true; }, true);
+    document.addEventListener('keydown', function (e) {
+      if (!S.editing) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(); return; }
+      if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('[data-sh]')) { e.preventDefault(); document.execCommand('insertLineBreak'); }
+    }, true);
+    document.addEventListener('paste', function (e) {
+      if (!S.editing) return;
+      var items = (e.clipboardData && e.clipboardData.items) || [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image/') === 0 && S.sel && S.sel.tagName === 'IMG') { e.preventDefault(); replaceImage(items[i].getAsFile()); return; }
+      }
+      if (e.target && e.target.closest && e.target.closest('[data-sh]')) {
+        e.preventDefault();
+        document.execCommand('insertText', false, (e.clipboardData && e.clipboardData.getData('text/plain')) || '');
+      }
+    }, true);
+    window.addEventListener('beforeunload', function (e) { if (S.editing && S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  }
+
+  function patchShowSection() {
+    var orig = window.showSection;
+    if (typeof orig !== 'function') return;
+    window.showSection = function () {
+      if (S.editing) {
+        if (S.dirty) { toast('請先儲存，或按「放棄變更」後再切換頁面'); return; }
+        exitEdit(true);
+      }
+      return orig.apply(this, arguments);
+    };
+  }
+
+  /* ---------- 啟動 ---------- */
+  EDITABLE.forEach(function (k) { var r = region(k); if (r) initSection(k, r); });
+  window.SOPEdit = {
+    build: BUILD, _S: S,
+    _t: { computeOps: computeOps, applyOps: applyOps, sanitize: sanitize, persist: persist, start: start, enterEdit: enterEdit, exitEdit: exitEdit, select: select, cloneSel: cloneSel, delSel: delSel, save: save, imgRef: imgRef, cleanInner: cleanInner, exportAll: exportAll }
+  };
+  function boot() {
+    buildUI(); bindEvents(); patchShowSection();
+    start();
+  }
+  setTimeout(boot, 0);
+})();
+
+</script>
 <script>
   // ── 人台 ──
   const MANNEQUIN_CATEGORIES = ['women','men','girl','boy','toddler','newborn'];
