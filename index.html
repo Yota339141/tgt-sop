@@ -2296,8 +2296,19 @@
     orph: {},    // section -> [ops]              (原文已更新、無法套用的修改)
     ver: {},     // section -> 資料庫版本號
     orig: {},    // imgRef -> 原始圖片 src
-    tableOk: true, applied: {}
+    tableOk: true, applied: {}, cacheApplied: {}, loaded: {}
   };
+  var CK = 'sopedit_cache_v1';
+  function cacheGet() { try { var x = JSON.parse(localStorage.getItem(CK) || 'null'); return x && x.rows ? x : { rows: {}, images: {} }; } catch (e) { return { rows: {}, images: {} }; } }
+  function cacheSet(c) { try { localStorage.setItem(CK, JSON.stringify(c)); } catch (e) { try { localStorage.removeItem(CK); } catch (_) {} } }
+  function refsOf(ops) {
+    var r = [];
+    ops.forEach(function (o) {
+      if (o.t === 'img' && o.ref) r.push(o.ref);
+      if (o.t === 'add') (String(o.html).match(/data-imgref="([A-Za-z0-9]+)"/g) || []).forEach(function (s) { r.push(s.replace(/.*="|"/g, '')); });
+    });
+    return r;
+  }
 
   /* ---------- 小工具 ---------- */
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -2613,6 +2624,14 @@
   }
 
   function persist(k, ops, newImgs) {
+    return persistRaw(k, ops, newImgs).then(function () {
+      var c = cacheGet();
+      if (!ops.length) delete c.rows[k]; else c.rows[k] = { ops: JSON.stringify(ops), version: S.ver[k] };
+      Object.keys(newImgs || {}).forEach(function (r) { c.images[r] = newImgs[r]; });
+      cacheSet(c);
+    });
+  }
+  function persistRaw(k, ops, newImgs) {
     var p = Promise.resolve();
     var refs = Object.keys(newImgs || {});
     if (refs.length) p = sb('sop_images?on_conflict=ref', { method: 'POST', body: refs.map(function (r) { return { ref: r, data: newImgs[r] }; }), prefer: 'resolution=ignore-duplicates,return=minimal' });
@@ -2636,25 +2655,90 @@
     });
   }
 
-  /* ---------- 載入並套用 ---------- */
-  function start() {
-    return sb('sop_edits?select=section_key,ops,version').then(function (rows) {
-      var parsed = {}, refs = {};
-      (rows || []).forEach(function (r) {
-        var ops; try { ops = JSON.parse(r.ops); } catch (e) { return; }
-        if (!Array.isArray(ops)) return;
-        parsed[r.section_key] = ops; S.ver[r.section_key] = r.version;
-        ops.forEach(function (o) {
-          if (o.t === 'img' && o.ref) refs[o.ref] = 1;
-          if (o.t === 'add') { var m = String(o.html).match(/data-imgref="([A-Za-z0-9]+)"/g) || []; m.forEach(function (s) { refs[s.replace(/.*="|"/g, '')] = 1; }); }
+  /* ---------- 多人同時編輯：存檔時三方合併 ---------- */
+  function opId(o) { return o.t === 'add' ? 'add|' + o.after + '|' + fnv(String(o.html)) : o.t + '|' + o.k; }
+  function opSig(o) { return o.t === 'edit' ? o.html : o.t === 'img' ? o.ref : o.t === 'del' ? '' : o.html; }
+  function mergeOps(loaded, mine, latest) {
+    var L = {}, M = {}, seen = {}, out = [];
+    loaded.forEach(function (o) { L[opId(o)] = o; });
+    mine.forEach(function (o) { M[opId(o)] = o; });
+    latest.forEach(function (o) {
+      var id = opId(o); seen[id] = 1;
+      var inL = L[id], inM = M[id];
+      if (inM) out.push(!inL || opSig(inM) !== opSig(inL) ? inM : o);   // 我改過→用我的；我沒動→保留資料庫最新
+      else if (inL) { /* 我把它還原／移除了 */ }
+      else out.push(o);                                                     // 別人新增的→保留
+    });
+    mine.forEach(function (o) {
+      var id = opId(o);
+      if (!seen[id] && (!L[id] || opSig(o) !== opSig(L[id]))) out.push(o);  // 我新增／修改、資料庫還沒有
+    });
+    return out;
+  }
+  function saveMerged(k, mine, newImgs) {
+    function attempt(n) {
+      return sb('sop_edits?section_key=eq.' + k + '&select=ops,version').then(function (rows) {
+        var row = rows && rows[0], latest = [];
+        if (row) { try { latest = JSON.parse(row.ops); } catch (e) {} S.ver[k] = row.version; } else delete S.ver[k];
+        var merged = mergeOps(S.loaded[k] || [], mine, latest);
+        return persist(k, merged, newImgs).then(function () { return merged; }, function (e) {
+          if (e && e.message === 'conflict' && n < 3) return attempt(n + 1);
+          throw e;
         });
       });
-      var need = Object.keys(refs).filter(function (r) { return !S.orig[r]; });
+    }
+    return attempt(1);
+  }
+
+  /* ---------- 載入並套用（先用本機快取秒開，再背景對照資料庫） ---------- */
+  function applyCache() {
+    var c = cacheGet(), any = false;
+    Object.keys(c.rows).forEach(function (k) {
+      if (!S.km[k]) return;
+      var ops; try { ops = JSON.parse(c.rows[k].ops); } catch (e) { return; }
+      if (!Array.isArray(ops)) return;
+      var missing = refsOf(ops).some(function (r) { return !S.orig[r] && !c.images[r]; });
+      if (missing) return;
+      S.orph[k] = []; applyOps(k, ops, c.images); S.loaded[k] = ops;
+      S.ver[k] = c.rows[k].version; S.cacheApplied[k] = true; any = true;
+    });
+    return any;
+  }
+  function handleStale() {
+    if (S.editing && S.dirty) { toast('資料庫有較新的修改，請先儲存或放棄變更後重新整理頁面', 8000); return; }
+    try { if (sessionStorage.getItem('sopedit_reloaded')) return; sessionStorage.setItem('sopedit_reloaded', '1'); } catch (e) {}
+    location.reload();
+  }
+  function start() {
+    return sb('sop_edits?select=section_key,ops,version').then(function (rows) {
+      var c = cacheGet(), parsed = {}, refs = {}, stale = false, seen = {};
+      (rows || []).forEach(function (r) {
+        seen[r.section_key] = 1;
+        if (S.cacheApplied[r.section_key]) {
+          var cr = c.rows[r.section_key];
+          if (!cr || cr.version !== r.version) stale = true;
+          S.ver[r.section_key] = r.version; return;
+        }
+        var ops; try { ops = JSON.parse(r.ops); } catch (e) { return; }
+        if (!Array.isArray(ops)) return;
+        parsed[r.section_key] = ops; S.loaded[r.section_key] = ops; S.ver[r.section_key] = r.version;
+        refsOf(ops).forEach(function (x) { refs[x] = 1; });
+      });
+      Object.keys(S.cacheApplied).forEach(function (k) { if (!seen[k]) stale = true; });
+      var need = Object.keys(refs).filter(function (r) { return !S.orig[r] && !c.images[r]; });
       var imgP = need.length ? sb('sop_images?select=ref,data&ref=in.(' + need.join(',') + ')') : Promise.resolve([]);
       return imgP.then(function (imgRows) {
-        var map = {}; (imgRows || []).forEach(function (r) { map[r.ref] = r.data; });
+        var map = Object.assign({}, c.images); (imgRows || []).forEach(function (r) { map[r.ref] = r.data; });
         Object.keys(parsed).forEach(function (k) { if (S.km[k]) applyOps(k, parsed[k], map); });
-        refreshAfterApply();
+        // 更新本機快取（只留目前用得到的圖）
+        var c2 = { rows: {}, images: {} };
+        (rows || []).forEach(function (r) {
+          c2.rows[r.section_key] = { ops: r.ops, version: r.version };
+          try { refsOf(JSON.parse(r.ops)).forEach(function (x) { if (map[x]) c2.images[x] = map[x]; }); } catch (e) {}
+        });
+        cacheSet(c2);
+        if (Object.keys(parsed).length) refreshAfterApply();
+        if (stale) handleStale(); else { try { sessionStorage.removeItem('sopedit_reloaded'); } catch (e) {} }
       });
     }).catch(function (e) {
       if (e && (e.status === 404 || (e.data && /relation|schema cache|does not exist/i.test(JSON.stringify(e.data))))) S.tableOk = false;
@@ -2871,11 +2955,14 @@
     var k = S.editing; if (!k) return Promise.resolve();
     var r = computeOps(k);
     toast('儲存中…', 8000);
-    return persist(k, r.ops, r.newImgs).then(function () {
+    return saveMerged(k, r.ops, r.newImgs).then(function (merged) {
       S.dirty = false;
-      toast(r.ops.length ? '✓ 已儲存（共 ' + r.ops.length + ' 筆修改）' : '✓ 已儲存（本頁目前沒有修改）');
+      var mine = {}; r.ops.forEach(function (o) { mine[opId(o)] = o; });
+      var others = merged.some(function (o) { var m = mine[opId(o)]; return !m || opSig(m) !== opSig(o); });
+      if (others) { toast('✓ 已儲存，並合併了別人剛改的內容；頁面即將重新整理', 4000); setTimeout(function () { location.reload(); }, 1500); }
+      else { S.loaded[k] = merged; toast(merged.length ? '✓ 已儲存（共 ' + merged.length + ' 筆修改）' : '✓ 已儲存（本頁目前沒有修改）'); }
     }).catch(function (e) {
-      if (e && e.message === 'conflict') toast('儲存失敗：別人剛修改過這一頁。請先匯出或複製你的內容，再重新整理頁面。', 8000);
+      if (e && e.message === 'conflict') toast('儲存失敗：多人同時儲存太頻繁，請稍後再按一次儲存。', 8000);
       else if (e && (e.status === 404 || (e.data && /relation|schema cache|does not exist/i.test(JSON.stringify(e.data))))) toast('儲存失敗：資料庫還沒建立前台編輯的資料表（請先執行 SQL）', 8000);
       else toast('儲存失敗：' + (e && e.message), 8000);
     });
@@ -2908,7 +2995,7 @@
     if (!confirm('清除「這一頁」所有前台修改紀錄（含版本紀錄）？\n請確認已匯出、或已把要保留的修改寫回 HTML。此動作無法復原。')) return;
     sb('sop_edits?section_key=eq.' + k, { method: 'DELETE' })
       .then(function () { return sb('sop_edit_history?section_key=eq.' + k, { method: 'DELETE' }); })
-      .then(function () { S.dirty = false; location.reload(); })
+      .then(function () { var cc = cacheGet(); delete cc.rows[k]; cacheSet(cc); S.dirty = false; location.reload(); })
       .catch(function (e) { toast('清除失敗：' + (e && e.message), 6000); });
   }
 
@@ -3026,9 +3113,10 @@
 
   /* ---------- 啟動 ---------- */
   EDITABLE.forEach(function (k) { var r = region(k); if (r) initSection(k, r); });
+  try { if (applyCache()) { EDITABLE.forEach(function (k) { if (S.orph[k] && S.orph[k].length) showBanner(k); }); setTimeout(refreshAfterApply, 0); } } catch (e) { if (window.console) console.warn('[SOPEdit] cache', e); }
   window.SOPEdit = {
     build: BUILD, _S: S,
-    _t: { computeOps: computeOps, applyOps: applyOps, sanitize: sanitize, persist: persist, start: start, enterEdit: enterEdit, exitEdit: exitEdit, select: select, cloneSel: cloneSel, delSel: delSel, save: save, imgRef: imgRef, cleanInner: cleanInner, exportAll: exportAll }
+    _t: { mergeOps: mergeOps, computeOps: computeOps, applyOps: applyOps, sanitize: sanitize, persist: persist, start: start, enterEdit: enterEdit, exitEdit: exitEdit, select: select, cloneSel: cloneSel, delSel: delSel, save: save, imgRef: imgRef, cleanInner: cleanInner, exportAll: exportAll }
   };
   function boot() {
     buildUI(); bindEvents(); patchShowSection();
