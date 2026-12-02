@@ -2741,6 +2741,7 @@
         if (stale) handleStale(); else { try { sessionStorage.removeItem('sopedit_reloaded'); } catch (e) {} }
       });
     }).catch(function (e) {
+      if (e instanceof ReferenceError && !S.retried) { S.retried = 1; setTimeout(start, 800); return; }
       if (e && (e.status === 404 || (e.data && /relation|schema cache|does not exist/i.test(JSON.stringify(e.data))))) S.tableOk = false;
       if (window.console) console.warn('[SOPEdit] 載入前台編輯失敗：', e && e.message);
     });
@@ -3122,7 +3123,7 @@
     buildUI(); bindEvents(); patchShowSection();
     start();
   }
-  setTimeout(boot, 0);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
 })();
 
 </script>
