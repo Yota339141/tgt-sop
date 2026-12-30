@@ -2829,7 +2829,7 @@
       '<span class="se-label" id="se-label">點文字直接改；點項目或圖片可複製／刪除</span>' +
       '<button class="se-pri" data-se="save">💾 儲存</button>' +
       '<button data-se="clone">＋ 複製此項</button><button data-se="del">🗑 刪除</button><button data-se="up">⬆ 上一層</button>' +
-      '<button data-se="addimg">🖼 插入圖片</button><button data-se="img">🖼 換圖</button><button data-se="link">🔗 連結</button><span class="se-sep"></span>' +
+      '<button data-se="addimg">🖼 插入圖片</button><button data-se="img">🖼 換圖</button><button data-se="imgsm">🔍－</button><button data-se="imgbg">🔍＋</button><button data-se="imgsz">📐 尺寸</button><button data-se="link">🔗 連結</button><span class="se-sep"></span>' +
       '<button data-se="hist">🕘 版本</button><button data-se="export">📤 匯出</button><button data-se="clear">🧹 清除本頁紀錄</button>' +
       '<button data-se="revert">↩ 放棄變更</button><button data-se="exit">✕ 結束</button>');
     bar.addEventListener('mousedown', function (e) { if (e.target.tagName === 'BUTTON') e.preventDefault(); });
@@ -2886,6 +2886,7 @@
     var lb = document.getElementById('se-label');
     if (el) { el.setAttribute('data-sel', '1'); if (lb) lb.textContent = '已選取：' + el.tagName.toLowerCase() + '｜' + (snip(el, 24) || '(圖片)'); }
     else if (lb) lb.textContent = '點文字直接改；點項目或圖片可複製／刪除';
+    updateHandles();
   }
 
   /* ---------- 操作 ---------- */
@@ -2962,6 +2963,84 @@
       prepare(box, region(S.editing));
       S.dirty = true; select(im); toast('已插入圖片（在所選項目下方），記得按「儲存」');
     }).catch(function () { toast('讀取圖片失敗'); });
+  }
+  function imgSelNew() {
+    var u = S.sel;
+    if (!u || u.tagName !== 'IMG') { toast('請先點選要調整大小的圖片'); return null; }
+    if (!u.closest('[data-new]')) { toast('這是頁面原本的圖，目前只能調整「新插入的圖片」大小'); return null; }
+    return u;
+  }
+  function curWidth(im) {
+    var w = 0;
+    try { w = im.getBoundingClientRect().width; } catch (e) {}
+    if (!w) { var m = (im.getAttribute('style') || '').match(/(?:^|;)\s*width:\s*(\d+)px/); w = m ? parseInt(m[1], 10) : (im.naturalWidth || 300); }
+    return Math.round(w);
+  }
+  function setWidth(im, v) {
+    var keep = (im.getAttribute('style') || '').split(';').filter(function (d) {
+      var p = d.split(':')[0].trim().toLowerCase();
+      return d.trim() && p !== 'width' && p !== 'height';
+    });
+    im.setAttribute('style', keep.join(';') + (keep.length ? ';' : '') + 'width:' + v + ';height:auto;');
+    S.dirty = true; updateHandles();
+  }
+  /* ---- 像 PPT 一樣：四角拖拉縮放（只用在新插入的圖片） ---- */
+  var HND = null, RS = null;
+  function ensureHandles() {
+    if (HND) return HND;
+    var box = h('div', { id: 'se-handles', 'data-sopedit-ui': '1', style: 'position:fixed;display:none;z-index:8999;pointer-events:none;outline:2px solid #2255AA;box-sizing:border-box;' });
+    ['nw', 'ne', 'sw', 'se'].forEach(function (d) {
+      var k = h('div', { 'data-h': d, style: 'position:absolute;width:12px;height:12px;background:#fff;border:2px solid #2255AA;box-sizing:border-box;pointer-events:auto;touch-action:none;' +
+        (d.charAt(0) === 'n' ? 'top:-7px;' : 'bottom:-7px;') + (d.charAt(1) === 'w' ? 'left:-7px;' : 'right:-7px;') +
+        'cursor:' + (d === 'nw' || d === 'se' ? 'nwse-resize' : 'nesw-resize') + ';' });
+      k.addEventListener('pointerdown', startResize);
+      box.appendChild(k);
+    });
+    document.body.appendChild(box); HND = box; return box;
+  }
+  function updateHandles() {
+    var im = S.sel, box = HND;
+    var ok = S.editing && im && im.tagName === 'IMG' && im.closest('[data-new]');
+    if (!ok) { if (box) box.style.display = 'none'; return; }
+    box = ensureHandles();
+    var r = im.getBoundingClientRect();
+    if (!r.width) { box.style.display = 'none'; return; }
+    box.style.display = 'block'; box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
+    box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
+  }
+  function startResize(e) {
+    var im = S.sel; if (!im) return;
+    e.preventDefault(); e.stopPropagation();
+    var r = im.getBoundingClientRect(), d = e.currentTarget.getAttribute('data-h');
+    RS = { im: im, x: e.clientX, y: e.clientY, w: r.width, ratio: r.height ? r.width / r.height : 1, sx: d.charAt(1) === 'e' ? 1 : -1, sy: d.charAt(0) === 's' ? 1 : -1 };
+    document.addEventListener('pointermove', moveResize);
+    document.addEventListener('pointerup', endResize);
+    document.addEventListener('pointercancel', endResize);
+  }
+  function moveResize(e) {
+    if (!RS) return;
+    var ox = RS.sx * (e.clientX - RS.x), oy = RS.sy * (e.clientY - RS.y) * RS.ratio;
+    var dw = Math.abs(ox) >= Math.abs(oy) ? ox : oy;
+    setWidth(RS.im, Math.max(40, Math.min(1200, Math.round(RS.w + dw))) + 'px');
+  }
+  function endResize() {
+    RS = null;
+    document.removeEventListener('pointermove', moveResize);
+    document.removeEventListener('pointerup', endResize);
+    document.removeEventListener('pointercancel', endResize);
+  }
+  function resizeImg(f) {
+    var im = imgSelNew(); if (!im) return;
+    var w = Math.max(40, Math.min(1200, Math.round(curWidth(im) * f)));
+    setWidth(im, w + 'px'); toast('圖片寬度：' + w + 'px');
+  }
+  function sizeImg() {
+    var im = imgSelNew(); if (!im) return;
+    var v = prompt('圖片寬度（像素，例如 300；或百分比，例如 50%）', String(curWidth(im)));
+    if (v === null) return;
+    v = v.trim();
+    if (/^\d{2,4}$/.test(v)) v += 'px'; else if (!/^\d{1,3}%$/.test(v)) { toast('格式不對，請輸入像素數字或百分比'); return; }
+    setWidth(im, v);
   }
   function pickInsert() {
     if (!S.sel) { toast('請先點一下要插在哪個項目的下面'); return; }
@@ -3081,7 +3160,7 @@
     reg.insertBefore(b, reg.firstChild);
   }
 
-  var ACT = { save: save, clone: cloneSel, del: delSel, up: selUp, img: pickImage, addimg: pickInsert, link: linkAction, hist: showHistory, export: exportAll, clear: clearSection,
+  var ACT = { save: save, clone: cloneSel, del: delSel, up: selUp, img: pickImage, addimg: pickInsert, imgsm: function () { resizeImg(0.85); }, imgbg: function () { resizeImg(1.18); }, imgsz: sizeImg, link: linkAction, hist: showHistory, export: exportAll, clear: clearSection,
     revert: function () { if (!S.dirty || confirm('放棄所有尚未儲存的修改？（頁面會重新整理）')) { S.dirty = false; location.reload(); } },
     exit: function () { exitEdit(false); } };
 
@@ -3119,6 +3198,9 @@
       }
       for (var n = t; n && n !== document; n = n.parentElement) if (n.hasAttribute && n.hasAttribute('data-act')) runAct(n);
     }, true);
+    window.addEventListener('scroll', updateHandles, true);
+    window.addEventListener('resize', updateHandles);
+    setInterval(updateHandles, 400);
     document.addEventListener('input', function (e) { if (S.editing && region(S.editing).contains(e.target)) S.dirty = true; }, true);
     document.addEventListener('keydown', function (e) {
       if (!S.editing) return;
@@ -3156,7 +3238,7 @@
   try { if (applyCache()) { EDITABLE.forEach(function (k) { if (S.orph[k] && S.orph[k].length) showBanner(k); }); setTimeout(refreshAfterApply, 0); } } catch (e) { if (window.console) console.warn('[SOPEdit] cache', e); }
   window.SOPEdit = {
     build: BUILD, _S: S,
-    _t: { insertImage: insertImage, mergeOps: mergeOps, computeOps: computeOps, applyOps: applyOps, sanitize: sanitize, persist: persist, start: start, enterEdit: enterEdit, exitEdit: exitEdit, select: select, cloneSel: cloneSel, delSel: delSel, save: save, imgRef: imgRef, cleanInner: cleanInner, exportAll: exportAll }
+    _t: { updateHandles: updateHandles, resizeImg: resizeImg, sizeImg: sizeImg, insertImage: insertImage, mergeOps: mergeOps, computeOps: computeOps, applyOps: applyOps, sanitize: sanitize, persist: persist, start: start, enterEdit: enterEdit, exitEdit: exitEdit, select: select, cloneSel: cloneSel, delSel: delSel, save: save, imgRef: imgRef, cleanInner: cleanInner, exportAll: exportAll }
   };
   function boot() {
     buildUI(); bindEvents(); patchShowSection();
